@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#185FA5">
+<title>Docker and Kubernetes glossary</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#f7f6f2;--text:#1f1e1c;--muted:#5f5e5a;--border:#d9d7cf;--accent:#185FA5;--cp:#EEEDFE;--cpt:#3C3489;--wk:#E1F5EE;--wkt:#085041;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1b19;--card:#262522;--text:#ecebe6;--muted:#a9a79f;--border:#3a3935;--accent:#85B7EB;--cp:#26215C;--cpt:#CECBF6;--wk:#04342C;--wkt:#9FE1CB}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1b19;--card:#262522;--text:#ecebe6;--muted:#a9a79f;--border:#3a3935;--accent:#85B7EB;--cp:#26215C;--cpt:#CECBF6;--wk:#04342C;--wkt:#9FE1CB}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.dg{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:8px}
+svg{width:100%;min-width:560px;display:block}
+svg text{font:13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg .cp rect{fill:var(--cp);stroke:var(--cpt)}svg .cp text{fill:var(--cpt)}
+svg .wk rect{fill:var(--wk);stroke:var(--wkt)}svg .wk text{fill:var(--wkt)}
+svg g[data-t]{cursor:pointer}svg g[data-t] rect{stroke-width:.7}svg g[data-t]:hover rect{stroke-width:2}
+svg .lb{fill:var(--muted);text-anchor:start;font-size:12px}
+.hint{font-size:13px;color:var(--muted);margin:6px 2px 16px}
+input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:16px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips button{font:inherit;font-size:13px;padding:4px 12px;border-radius:16px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.cnt{font-size:13px;color:var(--muted);margin:0 0 8px}
+.c{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:12px 16px;margin:0 0 8px;cursor:pointer}
+.c.hl{border-color:var(--accent);border-width:2px}
+.c h3{font-size:16px;font-weight:500;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.c h3 span{font-size:12px;font-weight:400;color:var(--muted)}
+.c p{margin:4px 0 0;font-size:15px}
+.c .a{display:none;color:var(--muted);font-size:14px;border-top:1px solid var(--border);padding-top:6px;margin-top:8px}
+.c.open .a{display:block}
+.none{color:var(--muted);padding:16px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Docker and Kubernetes glossary</h1>
+<p class="sub">Click a part of the cluster, or search the terms below. Tap a card to see its analogy.</p>
+<div class="dg">
+<svg viewBox="0 0 680 230" role="img" aria-label="Kubernetes cluster: kubectl talks to the control plane, which manages worker nodes">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g style="color:var(--muted)"><line x1="110" y1="68" x2="156" y2="68" stroke="currentColor" marker-end="url(#ar)"/><line x1="380" y1="68" x2="446" y2="68" stroke="currentColor" marker-end="url(#ar)"/></g>
+<rect x="140" y="12" width="260" height="200" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
+<text class="lb" x="156" y="30">Control plane</text>
+<rect x="430" y="12" width="230" height="200" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="4 4"/>
+<text class="lb" x="446" y="30">Worker node</text>
+<g data-t="kubectl" class="wk"><rect x="20" y="50" width="90" height="36" rx="8" style="fill:var(--card);stroke:var(--muted)"/><text x="65" y="68" style="fill:var(--text)">kubectl</text></g>
+<g data-t="API server" class="cp"><rect x="160" y="50" width="220" height="36" rx="8"/><text x="270" y="68">API server</text></g>
+<g data-t="etcd" class="cp"><rect x="160" y="104" width="104" height="36" rx="8"/><text x="212" y="122">etcd</text></g>
+<g data-t="Scheduler" class="cp"><rect x="276" y="104" width="104" height="36" rx="8"/><text x="328" y="122">Scheduler</text></g>
+<g data-t="Controller manager" class="cp"><rect x="160" y="158" width="220" height="36" rx="8"/><text x="270" y="176">Controller manager</text></g>
+<g data-t="kubelet" class="wk"><rect x="450" y="50" width="190" height="36" rx="8"/><text x="545" y="68">kubelet</text></g>
+<g data-t="kube-proxy" class="wk"><rect x="450" y="104" width="90" height="36" rx="8"/><text x="495" y="122">kube-proxy</text></g>
+<g data-t="containerd" class="wk"><rect x="550" y="104" width="90" height="36" rx="8"/><text x="595" y="122">containerd</text></g>
+<g data-t="Pod" class="wk"><rect x="450" y="158" width="190" height="36" rx="8"/><text x="545" y="176">Pods and containers</text></g>
+</svg>
+</div>
+<p class="hint">Purple is the control plane (the brain). Teal is the worker node (the muscle).</p>
+<input id="q" type="search" placeholder="Search terms, for example kubelet or storage" aria-label="Search terms">
+<div class="chips" id="chips"></div>
+<p class="cnt" id="cnt"></p>
+<div id="list"></div>
+</main>
+<script>
+const T=[
+["Container","Containers","A running, isolated process packaged with its libraries. It shares the host’s Linux kernel and is isolated with namespaces and cgroups.","A lightweight VM that starts in seconds."],
+["Image","Containers","A read-only template that holds the app and its dependencies. Containers are started from it.","Like an AMI or a VM template."],
+["Dockerfile","Containers","A text recipe of steps (base image, copy code, install, start command) that builds an image.","A build script for your server."],
+["Docker","Containers","The tool that builds images and runs containers on a single machine.","Like VMware Workstation, but for containers."],
+["Registry","Containers","A server that stores and distributes images, such as Docker Hub or ECR.","On AWS: ECR."],
+["containerd","Containers","The container runtime Kubernetes uses (through the CRI interface) to pull images and run containers on a node.","Like the hypervisor layer, but for containers."],
+["kubectl","Control plane","The command-line client. It reads your kubeconfig and sends REST requests to the API server.","Like the AWS CLI, but for the cluster."],
+["kubeconfig","Control plane","The file (~/.kube/config) that holds cluster addresses, credentials, and contexts. On EKS, aws eks update-kubeconfig creates it.","Like your saved AWS profile."],
+["API server","Control plane","The front door of the cluster and the only component that talks to etcd. Every request is authenticated, authorized, checked by admission, and saved.","Like vCenter’s API endpoint."],
+["etcd","Control plane","A distributed key-value database that stores the whole cluster state. Back it up with etcdctl snapshots.","Like the vCenter database."],
+["Controller manager","Control plane","Runs control loops that compare desired state with actual state and fix differences, such as recreating missing pods.","Like vSphere HA restarting failed VMs."],
+["Scheduler","Control plane","Chooses a node for each new pod using free CPU, memory, affinity rules, and taints.","Like DRS initial placement."],
+["Node","Worker node","A machine (VM or physical) that runs pods. It runs a kubelet, kube-proxy, and a container runtime.","On AWS: an EC2 instance."],
+["kubelet","Worker node","The agent on each node. It watches for pods assigned to the node, starts them through the runtime, runs health probes, and reports status.","Like the ESXi host agent."],
+["kube-proxy","Worker node","Programs network rules (iptables or IPVS) on each node so Service IPs reach the right pods.","A distributed load balancer."],
+["CNI plugin","Worker node","Gives each pod its own IP and connects pods across nodes. Examples: Calico, Cilium, AWS VPC CNI.","Like NSX or the VDS networking."],
+["Pod","Workloads","The smallest deployable unit: one or more containers that share an IP address and storage.","Like one VM in a small app group."],
+["ReplicaSet","Workloads","Keeps a fixed number of identical pods running. You usually get one through a Deployment.","Like an Auto Scaling group with a fixed size."],
+["Deployment","Workloads","Declares “run N copies of this pod” and handles rolling updates and rollbacks.","The normal way to run stateless apps."],
+["StatefulSet","Workloads","Like a Deployment, but each pod keeps a stable name and its own disk. Used for databases.","For apps that can’t be treated as identical copies."],
+["DaemonSet","Workloads","Runs one pod on every node, for example a log shipper or monitoring agent.","Like an agent installed on every host."],
+["Job and CronJob","Workloads","A Job runs a task to completion. A CronJob starts Jobs on a schedule.","Like a batch task or cron."],
+["Probes","Workloads","Health checks run by the kubelet. Liveness restarts a stuck container, readiness removes it from traffic, startup allows slow starts.","Like ELB health checks."],
+["HPA","Workloads","Horizontal Pod Autoscaler. Adds or removes pod replicas based on CPU, memory, or custom metrics.","Like EC2 Auto Scaling for pods."],
+["Service","Networking","A stable IP and DNS name in front of a changing set of pods, with built-in load balancing.","Like an internal load balancer."],
+["Ingress","Networking","Routes HTTP and HTTPS traffic from outside the cluster to Services by host and path. Needs an ingress controller.","On AWS: an ALB via the Load Balancer Controller."],
+["CoreDNS","Networking","The cluster DNS. It lets pods reach Services by name, like my-service.my-namespace.svc.","Internal DNS for the cluster."],
+["NetworkPolicy","Networking","Rules that control which pods may talk to which. Needs a CNI that enforces them.","Like security groups for pods."],
+["ConfigMap","Storage and config","Non-secret configuration kept outside the image and injected as env vars or files.","Like Parameter Store."],
+["Secret","Storage and config","Sensitive data such as passwords and tokens. Base64-encoded by default, so enable encryption at rest.","Like Secrets Manager."],
+["Volume (PV)","Storage and config","A PersistentVolume is a piece of real storage in the cluster, such as an EBS volume or an NFS share.","Like a VMDK or EBS volume."],
+["PVC","Storage and config","A PersistentVolumeClaim is a pod’s request for storage of a given size and type. It binds to a PV.","A request ticket for a disk."],
+["StorageClass","Storage and config","Defines a type of storage (for example gp3) so volumes can be created on demand.","Like a vSphere storage policy."],
+["CSI driver","Storage and config","The plugin that lets Kubernetes create and attach storage from a backend. Examples: vSphere CSI, EBS CSI.","Storage driver for the cluster."],
+["Namespace","Storage and config","A logical partition of the cluster for teams or environments, with its own names, quotas, and permissions.","Like a resource pool or a folder."],
+["Helm","Tools and ops","A package manager for Kubernetes. A chart bundles YAML templates and values, installed with one command.","Like apt for the cluster."],
+["RBAC","Tools and ops","Role-based access control. Roles list allowed actions on resources, and bindings give them to users or service accounts.","Like IAM policies."],
+["CRD","Tools and ops","Custom Resource Definition. Adds your own resource types to the API. Tools such as Argo CD and Karpenter use them.","Extends the API."],
+["GitOps (Argo CD)","Tools and ops","Git is the source of truth. A tool such as Argo CD or Flux keeps the cluster in sync with it.","Like Terraform state, but continuous."],
+["Prometheus and Grafana","Tools and ops","Prometheus collects metrics and Grafana draws dashboards and alerts.","On AWS: CloudWatch alternative."],
+["Velero","Tools and ops","Backs up cluster resources and volume snapshots to object storage and restores them, even per namespace.","Backup for managed clusters."],
+["EKS","AWS","Managed Kubernetes. AWS runs the control plane across AZs, and you run worker nodes or Fargate.","Managed control plane."],
+["ECS","AWS","AWS’s own, simpler container orchestrator. Not Kubernetes, but runs the same images.","Simpler alternative to EKS."],
+["Fargate","AWS","Runs containers without managing servers. Works with both ECS and EKS.","Serverless containers."],
+["ECR","AWS","Elastic Container Registry. Private image storage with IAM access and image scanning.","AWS’s registry."]
+];
+let g="All";const q=document.getElementById("q"),L=document.getElementById("list"),C=document.getElementById("cnt"),CH=document.getElementById("chips");
+const groups=["All",...new Set(T.map(t=>t[1]))];
+function chips(){CH.innerHTML="";groups.forEach(x=>{const b=document.createElement("button");b.textContent=x;if(x===g)b.className="on";b.onclick=()=>{g=x;draw()};CH.appendChild(b)})}
+function draw(hi){chips();const s=q.value.trim().toLowerCase();
+const r=T.filter(t=>(g==="All"||t[1]===g)&&(!s||(t[0]+" "+t[2]+" "+t[3]).toLowerCase().includes(s)));
+C.textContent=r.length+" of "+T.length+" terms";L.innerHTML="";
+if(!r.length){L.innerHTML='<div class="none">No terms match. Try another word.</div>';return}
+r.forEach(t=>{const d=document.createElement("div");d.className="c"+(hi===t[0]?" hl open":"");d.dataset.n=t[0];
+const h=document.createElement("h3"),n=document.createElement("b"),gs=document.createElement("span"),p=document.createElement("p"),a=document.createElement("div");
+n.textContent=t[0];n.style.fontWeight=500;gs.textContent=t[1];h.append(n,gs);p.textContent=t[2];a.className="a";a.textContent="Analogy: "+t[3];
+d.append(h,p,a);d.onclick=()=>d.classList.toggle("open");L.appendChild(d)});
+if(hi){const e=L.querySelector(".hl");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})}}
+q.oninput=()=>draw();
+document.querySelectorAll("svg g[data-t]").forEach(e=>e.onclick=()=>{q.value="";g="All";draw(e.dataset.t)});
+draw();
+</script>
+<script>if("serviceWorker"in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
